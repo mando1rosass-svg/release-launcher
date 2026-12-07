@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hooda Math Launcher</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #121212;
+      font-family: sans-serif;
+    }
+    button {
+      font-size: 22px;
+      font-weight: bold;
+      padding: 16px 32px;
+      background-color: #2ecc71;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #27ae60;
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="openHoodaMath()">Launch Hooda Math</button>
+
+  <script>
+    function openHoodaMath() {
+      var win = window.open('about:blank', '_blank');
+      if (!win) {
+        alert('Please allow pop-ups for this site to launch the game.');
+        return;
+      }
+      win.document.body.style.margin = '0';
+      win.document.body.style.height = '100vh';
+      win.document.body.style.overflow = 'hidden';
+
+      var iframe = win.document.createElement('iframe');
+      iframe.style.border = 'none';
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.src = 'https://www.hoodamath.com/';
+
+      win.document.body.appendChild(iframe);
+    }
+  </script>
+
+</body>
+</html>
