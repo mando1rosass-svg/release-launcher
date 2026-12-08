@@ -1,56 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Hooda Math Launcher</title>
-  <style>
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background-color: #121212;
-      font-family: sans-serif;
-    }
-    button {
-      font-size: 22px;
-      font-weight: bold;
-      padding: 16px 32px;
-      background-color: #2ecc71;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #27ae60;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
 </head>
-<body>
-
-  <button onclick="openHoodaMath()">Launch Hooda Math</button>
+<body style="background:#111; color:#fff; font-family:sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; margin:0;">
+  <div id="fallback" style="text-align:center; display:none;">
+    <p>Chrome blocked the automatic pop-up.</p>
+    <button onclick="launch()" style="padding:12px 24px; font-size:16px; cursor:pointer; border-radius:8px; border:none; background:#4caf50; color:white;">Click Here to Open</button>
+  </div>
 
   <script>
-    function openHoodaMath() {
-      var win = window.open('about:blank', '_blank');
+    function launch() {
+      const win = window.open('about:blank', '_blank');
       if (!win) {
-        alert('Please allow pop-ups for this site to launch the game.');
+        // Shows a button only if Chrome blocks the automatic pop-up
+        document.getElementById('fallback').style.display = 'block';
         return;
       }
+
+      win.document.title = 'Google';
       win.document.body.style.margin = '0';
       win.document.body.style.height = '100vh';
-      win.document.body.style.overflow = 'hidden';
 
-      var iframe = win.document.createElement('iframe');
+      const iframe = win.document.createElement('iframe');
       iframe.style.border = 'none';
       iframe.style.width = '100%';
       iframe.style.height = '100%';
-      iframe.src = 'https://www.hoodamath.com/';
-
+      iframe.src = 'https://hoodamath.com';
       win.document.body.appendChild(iframe);
-    }
-  </script>
 
+      // Replaces the GitHub tab with Google so GitHub is no longer visible
+      window.location.replace('https://google.com');
+    }
+
+    // Automatically runs the moment the GitHub page opens
+    window.onload = launch;
+  </script>
 </body>
 </html>
